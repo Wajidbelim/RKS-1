@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --navy-950: #060e1a;
+  --navy-900: #0a1628;
+  --navy-800: #0d2137;
+  --navy-700: #1a3a5c;
+  --gold-500: #c9a84c;
+  --gold-400: #e6c86e;
+  --gold-300: #f3d98f;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: #060e1a;
+  color: #ffffff;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1628;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a84c;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e6c86e;
+}
+
+/* Selection */
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+  color: #ffffff;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair);
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-400 text-navy-900 font-bold text-sm uppercase tracking-widest rounded-sm hover:shadow-gold-lg hover:scale-105 transition-all duration-300;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-4 border-2 border-gold-500 text-gold-400 font-bold text-sm uppercase tracking-widest rounded-sm hover:bg-gold-500 hover:text-navy-900 transition-all duration-300;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-bold text-white leading-tight;
+  }
+  .section-subtitle {
+    @apply text-gold-400 text-sm font-semibold uppercase tracking-[0.3em] mb-4;
+  }
+  .gold-divider {
+    @apply w-20 h-0.5 bg-gradient-to-r from-gold-500 to-gold-300 mx-auto my-6;
+  }
+  .card-dark {
+    @apply bg-navy-900 border border-navy-700 rounded-lg overflow-hidden shadow-card hover:border-gold-500 transition-all duration-300;
+  }
+  .glass-dark {
+    @apply bg-navy-900/80 backdrop-blur-md border border-white/10;
+  }
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-400 to-gold-300 bg-clip-text text-transparent;
+  }
+  .hero-text-shadow {
+    text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  }
+}
+
+/* Gradient Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.orb-gold {
+  background: radial-gradient(circle, #c9a84c, #e6c86e);
+}
+.orb-blue {
+  background: radial-gradient(circle, #1a3a5c, #0d2137);
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(201,168,76,0.15) 50%, transparent 75%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Counter animation */
+.counter-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* WhatsApp FAB */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.whatsapp-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.7);
+}
+
+/* Masonry gallery */
+.masonry-grid {
+  columns: 2;
+  column-gap: 1rem;
+}
+@media (min-width: 768px) {
+  .masonry-grid { columns: 3; }
+}
+@media (min-width: 1024px) {
+  .masonry-grid { columns: 4; }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* Sticky nav glass effect */
+.nav-glass {
+  background: rgba(6, 14, 26, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+/* Testimonial card */
+.testimonial-card {
+  background: linear-gradient(145deg, rgba(13,33,55,0.8) 0%, rgba(10,22,40,0.9) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+}
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 5rem;
+  color: rgba(201, 168, 76, 0.3);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+/* Timeline */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #c9a84c, #c9a84c, transparent);
+  transform: translateX(-50%);
+}
+
+/* Service card hover */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10,22,40,0.95) 100%);
+  z-index: 1;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 48px rgba(201,168,76,0.2);
+  border-color: rgba(201,168,76,0.5);
+}
+
+/* Stat card */
+.stat-card {
+  background: linear-gradient(145deg, rgba(201,168,76,0.1) 0%, rgba(201,168,76,0.05) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.stat-card:hover {
+  background: linear-gradient(145deg, rgba(201,168,76,0.15) 0%, rgba(201,168,76,0.08) 100%);
+  border-color: rgba(201,168,76,0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(201,168,76,0.15);
+}
